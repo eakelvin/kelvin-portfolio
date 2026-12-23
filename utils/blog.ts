@@ -16,7 +16,7 @@ export const blogs: BlogPost[] = [
     description: "Understanding how LLM requests work",
     date: "2026-12-23",
     tags: ["AI", "LLMs"],
-    content: `Since we're in the AI renaissance, I believe that as a developer, you need to keep up with AI, whether you like it or not. That's why I decided to revisit AI and LLMs from scratch and dive deep into its system.
+    content: `Since we're in the AI renaissance, I believe that as a developer, you need to keep up with AI, whether you like it or not. That's why I decided to revisit AI and LLMs from the beginning and dive deep into its system.
 
 I started by exploring the Chat Completions API across different LLM providers. I noticed many providers offer OpenAI-compatible APIs, making it possible to use OpenAI's client library to interact with their models with little changes, often just switching the base URL and API key.
 
