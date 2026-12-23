@@ -1,5 +1,6 @@
 "use client";
 import { About } from "@/components/about";
+import { Blogs } from "@/components/blogs";
 import { Experience } from "@/components/experience";
 import { Projects } from "@/components/projects";
 import Footer from "@/components/footer";
@@ -48,7 +49,7 @@ export default function Home() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['about', 'projects', 'experience', 'writing'];
+      const sections = ['about', 'projects', 'blogs', 'experience'];
       const current = sections.find(section => {
         const element = document.getElementById(section);
         if (element) {
@@ -72,8 +73,8 @@ export default function Home() {
         <Header activeSection={activeSection} />
 
         <main className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
-          <div className="lg:flex lg:gap-4">
-            <div className="my-10 sm:my-0 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
+          <div className="lg:flex lg:gap-12">
+            <div className="pt-8 pb-6 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24">
               <div className="">
                 <Image
                   src={profileImage}
@@ -94,27 +95,31 @@ export default function Home() {
                 </p>
                 <nav className="nav hidden lg:block mt-16" aria-label="In-page jump links">
                   <ul className="w-max space-y-3">
-                    {['about', 'projects'].map((section) => {
+                    {[
+                      { label: 'about', href: '#about' },
+                      { label: 'projects', href: '#projects' },
+                      { label: 'blogs', href: '#blogs' },
+                    ].map(({ label, href }) => {
                       return (
-                        <li key={section}>
+                        <li key={label}>
                           <a
-                            href={`#${section}`}
-                            className={`group flex items-center py-3 ${activeSection === section ? "active" : ""
+                            href={href}
+                            className={`group flex items-center py-3 ${activeSection === label ? "active" : ""
                               }`}
                           >
                             <span
-                              className={`nav-indicator mr-4 h-px transition-all ${activeSection === section
+                              className={`nav-indicator mr-4 h-px transition-all ${activeSection === label
                                 ? "w-16 bg-slate-200"
                                 : "w-8 bg-slate-600 group-hover:w-16 group-hover:bg-slate-200"
                                 }`}
                             ></span>
                             <span
-                              className={`nav-text text-xs font-bold uppercase tracking-widest ${activeSection === section
+                              className={`nav-text text-xs font-bold uppercase tracking-widest ${activeSection === label
                                 ? "text-slate-200"
                                 : "text-slate-500 group-hover:text-slate-200"
                                 }`}
                             >
-                              {section}
+                              {label}
                             </span>
                           </a>
                         </li>
@@ -123,7 +128,7 @@ export default function Home() {
                   </ul>
                 </nav>
               </div>
-              <ul className="ml-1 mt-8 flex items-center gap-5" aria-label="Social media">
+              <ul className="mt-8 flex items-center gap-5" aria-label="Social media">
                 <li className="text-xs">
                   <a
                     className="block hover:text-slate-200 transition-colors"
@@ -163,6 +168,7 @@ export default function Home() {
             <div className="lg:w-1/2 lg:py-24">
               <About />
               <Projects />
+              <Blogs />
               {/* <Experience /> */}
             </div>
           </div>

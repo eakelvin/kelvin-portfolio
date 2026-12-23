@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { profileImage } from "@/utils/links";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -61,6 +62,10 @@ export const metadata: Metadata = {
     title,
     description,
     images: ["/og.jpg"],
+  },
+  icons: {
+    icon: profileImage.src,
+    apple: profileImage.src,
   },
 };
 
